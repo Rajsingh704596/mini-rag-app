@@ -1,0 +1,25 @@
+# Dependencies
+**/node_modules/
+
+# Build
+**/dist/
+
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+**/*.log
+
+# Uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
