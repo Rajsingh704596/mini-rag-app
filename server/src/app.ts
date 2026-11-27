@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import geminiRoutes from "./routes/gemini.routes.js";
 import embeddingRoutes from "./routes/embedding.routes.js";
+import qdrantRoutes from "./routes/qdrant.routes.js";
+import chunkRoutes from "./routes/chunk.routes.js";
 
 const app = express();
 
@@ -11,6 +13,8 @@ app.use(express.json());
 
 app.use("/api/gemini", geminiRoutes);
 app.use("/api/embedding", embeddingRoutes);
+app.use("/api/qdrant", qdrantRoutes);
+app.use("/api/chunk", chunkRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
