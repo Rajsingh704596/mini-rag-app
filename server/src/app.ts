@@ -6,6 +6,7 @@ import qdrantRoutes from "./routes/qdrant.routes.js";
 import chunkRoutes from "./routes/chunk.routes.js";
 import documentRoutes from "./routes/document.routes.js";
 import retrievalRoutes from "./routes/retrieval.routes.js";
+import rerankRoutes from "./routes/rerank.routes.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use("/api/qdrant", qdrantRoutes);
 app.use("/api/chunk", chunkRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/retrieval", retrievalRoutes);
+app.use("/api/rerank", rerankRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({

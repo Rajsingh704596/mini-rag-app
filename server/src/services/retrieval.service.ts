@@ -26,16 +26,33 @@ export const retrieveRelevantChunks = async (
       with_vector: false,
     });
 
-    // Return retrieved text(relevant chunks) along with source metadata and similarity score
-    return searchResults.points.map((result) => ({
-      score: result.score,
-      text: result.payload?.text,
-      source: result.payload?.source,
-      title: result.payload?.title,
-      section: result.payload?.section,
-      position: result.payload?.position,
-      documentId: result.payload?.documentId,
-    }));
+    // Validate Qdrant payload and Return retrieved text(relevant chunks) along with source metadata and similarity score
+    return searchResults.points.flatMap((result) => {
+      const payload = result.payload;
+
+      if (
+        typeof payload?.text !== "string" ||
+        typeof payload?.source !== "string" ||
+        typeof payload?.title !== "string" ||
+        typeof payload?.section !== "string" ||
+        typeof payload?.position !== "number" ||
+        typeof payload?.documentId !== "string"
+      ) {
+        return [];
+      }
+
+      return [
+        {
+          score: result.score,
+          text: payload.text,
+          source: payload.source,
+          title: payload.title,
+          section: payload.section,
+          position: payload.position,
+          documentId: payload.documentId,
+        },
+      ];
+    });
   } catch (error) {
     console.error("Document retrieval error:", error);
     throw error;
