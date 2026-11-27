@@ -4,6 +4,7 @@ import geminiRoutes from "./routes/gemini.routes.js";
 import embeddingRoutes from "./routes/embedding.routes.js";
 import qdrantRoutes from "./routes/qdrant.routes.js";
 import chunkRoutes from "./routes/chunk.routes.js";
+import documentRoutes from "./routes/document.routes.js";
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use("/api/gemini", geminiRoutes);
 app.use("/api/embedding", embeddingRoutes);
 app.use("/api/qdrant", qdrantRoutes);
 app.use("/api/chunk", chunkRoutes);
+app.use("/api/documents", documentRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
