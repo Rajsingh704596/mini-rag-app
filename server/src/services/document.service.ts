@@ -27,7 +27,7 @@ export const ingestDocument = async ({
   const documentId = randomUUID();
 
   // Step 1: Split document into chunks with metadata
-  const chunks = splitTextIntoChunks(text, {
+  const chunks = await splitTextIntoChunks(text, {
     source,
     title,
     section,

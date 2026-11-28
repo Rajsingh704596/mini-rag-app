@@ -3,8 +3,8 @@ import { splitTextIntoChunks } from "../services/chunk.service.js";
 
 const router = Router();
 
-// chunking service test
-router.post("/test", (req, res) => {
+// Chunking service test
+router.post("/test", async (req, res) => {
   try {
     const { text } = req.body;
 
@@ -15,7 +15,8 @@ router.post("/test", (req, res) => {
       });
     }
 
-    const chunks = splitTextIntoChunks(text, {
+    // Wait for Gemini token counting and chunk generation
+    const chunks = await splitTextIntoChunks(text, {
       source: "test-input",
       title: "Test Document",
       section: "Introduction",

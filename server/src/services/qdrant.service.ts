@@ -50,15 +50,14 @@ export const createDocumentCollection = async () => {
 // Qdrant Payload Indexes implement for fast filtering on metadata
 export const createPayloadIndexes = async () => {
   try {
-    const fields = ["documentId", "chunkIndex", "source", "createdAt"] as const;
+    // index field
+    const fields = ["documentId", "position", "source", "createdAt"] as const;
 
     for (const field of fields) {
       await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
         field_name: field,
         field_schema:
-          field === "chunkIndex" || field === "createdAt"
-            ? "integer"
-            : "keyword",
+          field === "position" || field === "createdAt" ? "integer" : "keyword",
       });
     }
 

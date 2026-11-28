@@ -1,10 +1,10 @@
-// token-based chunking service
 import { getEncoding } from "js-tiktoken";
-
-const encoder = getEncoding("cl100k_base");
+import { countGeminiTokens } from "./embedding.service.js";
 
 const CHUNK_SIZE = 1000;
 const CHUNK_OVERLAP = 120;
+
+const encoding = getEncoding("cl100k_base");
 
 export interface ChunkMetadata {
   source: string;
@@ -19,36 +19,51 @@ export interface TextChunk {
   metadata: ChunkMetadata;
 }
 
-export const splitTextIntoChunks = (
+// Splits text using token positions and retains the configured overlap.
+export const splitTextIntoChunks = async (
   text: string,
   documentMetadata: Omit<ChunkMetadata, "position">,
-): TextChunk[] => {
+): Promise<TextChunk[]> => {
   if (!text.trim()) {
     throw new Error("Text cannot be empty");
   }
 
-  const tokens = encoder.encode(text);
+  const tokens = encoding.encode(text);
   const chunks: TextChunk[] = [];
 
-  const step = CHUNK_SIZE - CHUNK_OVERLAP;
+  let start = 0;
 
-  for (let i = 0; i < tokens.length; i += step) {
-    const chunkTokens = tokens.slice(i, i + CHUNK_SIZE);
+  while (start < tokens.length) {
+    let end = Math.min(start + CHUNK_SIZE, tokens.length);
 
-    const content = encoder.decode(chunkTokens);
+    let content = encoding.decode(tokens.slice(start, end));
+    let tokenCount = await countGeminiTokens(content);
+
+    // Reduce the chunk if Gemini's token count exceeds the limit.
+    while (tokenCount > CHUNK_SIZE && end > start + 1) {
+      end -= 10;
+      content = encoding.decode(tokens.slice(start, end));
+      tokenCount = await countGeminiTokens(content);
+    }
+
+    if (tokenCount > CHUNK_SIZE) {
+      throw new Error("Unable to create a chunk within Gemini's token limit");
+    }
 
     chunks.push({
       content,
-      tokenCount: chunkTokens.length,
+      tokenCount,
       metadata: {
         ...documentMetadata,
         position: chunks.length,
       },
     });
 
-    if (i + CHUNK_SIZE >= tokens.length) {
+    if (end >= tokens.length) {
       break;
     }
+
+    start = end - CHUNK_OVERLAP;
   }
 
   return chunks;

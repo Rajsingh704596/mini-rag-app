@@ -27,3 +27,22 @@ export const generateEmbedding = async (
     throw error;
   }
 };
+
+// Counts text tokens using Gemini's tokenizer.
+export const countGeminiTokens = async (text: string): Promise<number> => {
+  try {
+    const response = await genAI.models.countTokens({
+      model: "gemini-embedding-001",
+      contents: text,
+    });
+
+    if (typeof response.totalTokens !== "number") {
+      throw new Error("Gemini token count is unavailable");
+    }
+
+    return response.totalTokens;
+  } catch (error) {
+    console.error("Token counting error:", error);
+    throw error;
+  }
+};
