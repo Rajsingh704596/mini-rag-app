@@ -6,6 +6,7 @@ import ChatMessage from "./components/ChatMessage";
 import SourceCard from "./components/SourceCard";
 import { sendRAGQuery } from "./services/api";
 import type { RAGResponse } from "./services/api";
+import DocumentUpload from "./components/DocumentUpload";
 
 function App() {
   const [result, setResult] = useState<RAGResponse["data"] | null>(null);
@@ -38,6 +39,9 @@ function App() {
         <h1>Mini RAG Assistant</h1>
         <p>Ask questions based on your documents.</p>
       </header>
+
+      {/*Document ingest */}
+      <DocumentUpload />
 
       <section className="chat-container">
         <ChatInput onSubmit={handleQuerySubmit} isLoading={isLoading} />

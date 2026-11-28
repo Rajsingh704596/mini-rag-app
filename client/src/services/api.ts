@@ -46,3 +46,41 @@ export const sendRAGQuery = async (query: string): Promise<RAGResponse> => {
 
   return response.json() as Promise<RAGResponse>;
 };
+
+// Document Ingest response types from backend
+export interface IngestResponse {
+  success: boolean;
+  data: {
+    documentId: string;
+    totalChunks: number;
+    message: string;
+  };
+}
+
+//Document Ingest input types (object structure)
+export interface IngestDocumentInput {
+  text: string;
+  source: string;
+  title: string;
+  section: string;
+}
+
+// Ingestion API function call for send document text and metadata to backend
+export const ingestDocument = async (
+  document: IngestDocumentInput,
+): Promise<IngestResponse> => {
+  const response = await fetch(`${API_BASE_URL}/api/documents/ingest`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(document),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => null);
+    throw new Error(errorData?.message || "Failed to ingest document");
+  }
+
+  return response.json() as Promise<IngestResponse>;
+};
