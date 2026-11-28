@@ -7,6 +7,7 @@ import chunkRoutes from "./routes/chunk.routes.js";
 import documentRoutes from "./routes/document.routes.js";
 import retrievalRoutes from "./routes/retrieval.routes.js";
 import rerankRoutes from "./routes/rerank.routes.js";
+import ragRoutes from "./routes/rag.routes.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use("/api/chunk", chunkRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/retrieval", retrievalRoutes);
 app.use("/api/rerank", rerankRoutes);
+app.use("/api/rag", ragRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
