@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "question": "What is Retrieval Augmented Generation (RAG)?",
+    "expectedAnswer": "RAG connects a language model to an external knowledge source to generate answers using retrieved information.",
+    "expectedSource": "rag-overview.txt"
+  },
+  {
+    "id": 2,
+    "question": "Which database does Project Falcon use?",
+    "expectedAnswer": "Project Falcon uses PostgreSQL for storing customer records.",
+    "expectedSource": "filefirst.txt"
+  },
+  {
+    "id": 3,
+    "question": "Why is chunking important in a RAG application?",
+    "expectedAnswer": "Chunking divides documents into smaller sections, making embedding and relevant retrieval more efficient.",
+    "expectedSource": "rag-overview.txt"
+  },
+  {
+    "id": 4,
+    "question": "Why are embeddings used in semantic search?",
+    "expectedAnswer": "Embeddings represent text as numerical vectors and help identify semantically similar content.",
+    "expectedSource": "rag-overview.txt"
+  },
+  {
+    "id": 5,
+    "question": "What is the role of a reranker in RAG?",
+    "expectedAnswer": "A reranker evaluates retrieved passages against the query and reorders them by relevance.",
+    "expectedSource": "rag-overview.txt"
+  }
+]
