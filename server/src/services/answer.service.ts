@@ -9,6 +9,15 @@ interface ContextChunk {
   rerankScore: number;
 }
 
+export interface AnswerResult {
+  answer: string;
+  tokenUsage: {
+    promptTokens: number;
+    completionTokens: number;
+    totalTokens: number;
+  };
+}
+
 const MODEL_NAME = "gemini-3.5-flash-lite";
 
 const MAX_RETRIES = 3;
@@ -30,7 +39,6 @@ const isRetryableError = (error: unknown): boolean => {
 
   const message = apiError.message?.toLowerCase() || "";
 
-  // Daily quota exhaustion cannot be fixed by retrying.
   if (
     apiError.status === 429 &&
     (message.includes("per day") ||
@@ -50,13 +58,20 @@ const isRetryableError = (error: unknown): boolean => {
 export const generateAnswer = async (
   query: string,
   chunks: ContextChunk[],
-): Promise<string> => {
+): Promise<AnswerResult> => {
   if (!query.trim()) {
     throw new Error("Query cannot be empty");
   }
 
   if (chunks.length === 0) {
-    return "I couldn't find relevant information in the provided documents.";
+    return {
+      answer: "I couldn't find relevant information in the provided documents.",
+      tokenUsage: {
+        promptTokens: 0,
+        completionTokens: 0,
+        totalTokens: 0,
+      },
+    };
   }
 
   const context = chunks
@@ -106,10 +121,18 @@ ${query}
         },
       });
 
-      return (
-        response.text?.trim() ||
-        "Unable to generate an answer from the provided documents."
-      );
+      const usage = response.usageMetadata;
+
+      return {
+        answer:
+          response.text?.trim() ||
+          "Unable to generate an answer from the provided documents.",
+        tokenUsage: {
+          promptTokens: usage?.promptTokenCount ?? 0,
+          completionTokens: usage?.candidatesTokenCount ?? 0,
+          totalTokens: usage?.totalTokenCount ?? 0,
+        },
+      };
     } catch (error) {
       if (!isRetryableError(error) || attempt === MAX_RETRIES) {
         throw error;
@@ -128,7 +151,6 @@ ${query}
         : 0;
 
       const exponentialDelay = INITIAL_RETRY_DELAY * 2 ** attempt;
-
       const delay = Math.max(exponentialDelay, retryAfter);
 
       console.warn(

@@ -1,26 +1,24 @@
 //Orchestrates the RAG pipeline from retrieval to answer generation.
+// rag pipeline token usage and estimated cost include
 
 import { retrieveRelevantChunks } from "./retrieval.service.js";
 import { rerankChunks } from "./rerank.service.js";
 import { generateAnswer } from "./answer.service.js";
+import { calculateEstimatedCost } from "./cost.service.js";
 
 export const runRAGPipeline = async (query: string) => {
   const startTime = performance.now();
 
-  // Retrieve top 5 relevant chunks from Qdrant.
   const retrievedChunks = await retrieveRelevantChunks(query);
-
-  // Rerank retrieved chunks and select the top 3.
   const rerankedChunks = await rerankChunks(query, retrievedChunks);
-
-  // Generate a grounded answer using the reranked context.
-  const answer = await generateAnswer(query, rerankedChunks);
+  const result = await generateAnswer(query, rerankedChunks);
 
   const processingTime = Math.round(performance.now() - startTime);
 
   return {
     query,
-    answer,
+    answer: result.answer,
+
     sources: rerankedChunks.map((chunk, index) => ({
       citation: `[${index + 1}]`,
       title: chunk.title,
@@ -31,6 +29,14 @@ export const runRAGPipeline = async (query: string) => {
       rerankScore: chunk.rerankScore,
       text: chunk.text,
     })),
+
+    usage: {
+      model: "gemini-3.5-flash-lite",
+      ...result.tokenUsage,
+    },
+
+    estimatedCost: calculateEstimatedCost(result.tokenUsage),
+
     totalRetrieved: retrievedChunks.length,
     totalReranked: rerankedChunks.length,
     processingTimeMs: processingTime,

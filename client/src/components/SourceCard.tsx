@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+
 // Displays document source details used to generate an answer.
 
 interface SourceCardProps {
@@ -22,9 +24,14 @@ const SourceCard = ({
       <strong>
         {citation} {title}
       </strong>
+
       <p>Source: {source}</p>
       <p>Section: {section}</p>
-      <p>{text}</p>
+
+      <div className="source-content">
+        <ReactMarkdown>{text}</ReactMarkdown>
+      </div>
+
       <small>Relevance: {(rerankScore * 100).toFixed(1)}%</small>
     </div>
   );

@@ -65,7 +65,63 @@ function App() {
               ))}
             </section>
 
-            <p>Processing time: {result.processingTimeMs} ms</p>
+            {/* Usage Metrics */}
+            <section className="usage-section">
+              <h2>Usage & Performance</h2>
+
+              <div className="usage-item">
+                <strong>Model</strong>
+                <span>{result.usage.model}</span>
+              </div>
+
+              <div className="usage-item">
+                <strong>Prompt tokens</strong>
+                <span>{result.usage.promptTokens}</span>
+              </div>
+
+              <div className="usage-item">
+                <strong>Completion tokens</strong>
+                <span>{result.usage.completionTokens}</span>
+              </div>
+
+              <div className="usage-item">
+                <strong>Total tokens</strong>
+                <span>{result.usage.totalTokens}</span>
+              </div>
+
+              <div className="usage-divider" />
+
+              <div className="usage-item">
+                <strong>Estimated input cost</strong>
+                <span>${result.estimatedCost.inputCostUsd.toFixed(8)}</span>
+              </div>
+
+              <div className="usage-item">
+                <strong>Estimated output cost</strong>
+                <span>${result.estimatedCost.outputCostUsd.toFixed(8)}</span>
+              </div>
+
+              <div className="usage-item usage-total">
+                <strong>Estimated total cost</strong>
+                <span>
+                  ${result.estimatedCost.totalCostUsd.toFixed(8)}{" "}
+                  {result.estimatedCost.currency}
+                </span>
+              </div>
+
+              <div className="usage-divider" />
+
+              <div className="usage-item">
+                <strong>Processing time</strong>
+                <span>{result.processingTimeMs} ms</span>
+              </div>
+
+              <small>
+                {result.estimatedCost.estimated
+                  ? "Estimated cost based on configured Gemini token rates. Embedding and Cohere reranking costs are excluded."
+                  : "Cost estimate is not available."}
+              </small>
+            </section>
           </>
         )}
       </section>

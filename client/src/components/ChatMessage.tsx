@@ -1,4 +1,6 @@
-// Displays a user query and its generated RAG answer
+import ReactMarkdown from "react-markdown";
+
+// Displays a user query and its generated RAG answer.
 
 interface ChatMessageProps {
   query: string;
@@ -15,7 +17,10 @@ const ChatMessage = ({ query, answer }: ChatMessageProps) => {
 
       <div className="assistant-message">
         <strong>Assistant</strong>
-        <p>{answer}</p>
+
+        <div className="answer-content">
+          <ReactMarkdown>{answer}</ReactMarkdown>
+        </div>
       </div>
     </div>
   );

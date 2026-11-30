@@ -5,6 +5,7 @@ const API_BASE_URL =
 export { API_BASE_URL };
 
 //Backend response TypeScript structure
+
 export interface RAGResponse {
   success: boolean;
   data: {
@@ -20,6 +21,19 @@ export interface RAGResponse {
       rerankScore: number;
       text: string;
     }[];
+    usage: {
+      model: string;
+      promptTokens: number;
+      completionTokens: number;
+      totalTokens: number;
+    };
+    estimatedCost: {
+      inputCostUsd: number;
+      outputCostUsd: number;
+      totalCostUsd: number;
+      currency: string;
+      estimated: boolean;
+    };
     totalRetrieved: number;
     totalReranked: number;
     processingTimeMs: number;
