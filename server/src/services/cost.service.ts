@@ -1,19 +1,18 @@
 // Token usage and estimated cost
 
+import { env } from "../config/env";
+
 interface TokenUsage {
   promptTokens: number;
   completionTokens: number;
   totalTokens: number;
 }
 
-// e.g configurable rates per 1 million tokens.
 // Verify the current model pricing before using these for billing.
-const INPUT_PRICE_PER_MILLION = Number(
-  process.env.GEMINI_INPUT_PRICE_PER_MILLION ?? 0,
-);
+const INPUT_PRICE_PER_MILLION = Number(env.GEMINI_INPUT_PRICE_PER_MILLION ?? 0);
 
 const OUTPUT_PRICE_PER_MILLION = Number(
-  process.env.GEMINI_OUTPUT_PRICE_PER_MILLION ?? 0,
+  env.GEMINI_OUTPUT_PRICE_PER_MILLION ?? 0,
 );
 
 export const calculateEstimatedCost = (usage: TokenUsage) => {

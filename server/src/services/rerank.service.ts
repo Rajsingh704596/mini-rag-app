@@ -1,6 +1,7 @@
 // Reranks retrieved document chunks using Cohere  to prioritize the most relevant context for the user's query.
 
 import { cohereClient } from "../config/cohere.js";
+import { env } from "../config/env.js";
 
 interface RetrievedChunk {
   score: number;
@@ -28,7 +29,7 @@ export const rerankChunks = async (
 
     // Rank retrieved chunks by their relevance to the query.
     const response = await cohereClient.v2.rerank({
-      model: "rerank-v3.5",
+      model: env.COHERE_RERANK_MODEL,
       query,
       documents: chunks.map((chunk) => chunk.text),
       topN: Math.min(topN, chunks.length), //relevant 3 chunks return

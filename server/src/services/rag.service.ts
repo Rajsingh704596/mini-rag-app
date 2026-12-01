@@ -5,6 +5,7 @@ import { retrieveRelevantChunks } from "./retrieval.service.js";
 import { rerankChunks } from "./rerank.service.js";
 import { generateAnswer } from "./answer.service.js";
 import { calculateEstimatedCost } from "./cost.service.js";
+import { env } from "../config/env.js";
 
 export const runRAGPipeline = async (query: string) => {
   const startTime = performance.now();
@@ -31,7 +32,7 @@ export const runRAGPipeline = async (query: string) => {
     })),
 
     usage: {
-      model: "gemini-3.5-flash-lite",
+      model: env.GEMINI_MODEL,
       ...result.tokenUsage,
     },
 

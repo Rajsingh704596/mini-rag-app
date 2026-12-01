@@ -1,3 +1,4 @@
+import { env } from "../config/env.js";
 import { qdrantClient } from "../config/qdrant.js";
 
 // Qdrant cloude connection test
@@ -16,7 +17,7 @@ export const testQdrantConnection = async () => {
 };
 
 // Qdrant collection create
-const COLLECTION_NAME = "mini_rag_documents";
+const COLLECTION_NAME = env.QDRANT_COLLECTION_NAME;
 
 export const createDocumentCollection = async () => {
   try {

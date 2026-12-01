@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { genAI } from "../config/gemini.js";
+import { env } from "../config/env.js";
 
 const router = Router();
 
@@ -8,7 +9,7 @@ router.get("/test", async (req, res) => {
   try {
     //response generate from Gemini LLM
     const response = await genAI.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: env.GEMINI_MODEL,
       contents: "Say hello in one short sentence.",
     });
 

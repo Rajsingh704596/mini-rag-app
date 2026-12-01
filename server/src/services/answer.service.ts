@@ -1,3 +1,4 @@
+import { env } from "../config/env.js";
 import { genAI } from "../config/gemini.js";
 
 interface ContextChunk {
@@ -18,7 +19,7 @@ export interface AnswerResult {
   };
 }
 
-const MODEL_NAME = "gemini-3.5-flash-lite";
+const MODEL_NAME = env.GEMINI_MODEL;
 
 const MAX_RETRIES = 3;
 const INITIAL_RETRY_DELAY = 2000;

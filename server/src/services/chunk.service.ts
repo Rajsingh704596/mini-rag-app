@@ -1,8 +1,9 @@
 import { getEncoding } from "js-tiktoken";
 import { countGeminiTokens } from "./embedding.service.js";
+import { env } from "../config/env.js";
 
-const CHUNK_SIZE = 1000;
-const CHUNK_OVERLAP = 120;
+const CHUNK_SIZE = env.CHUNK_SIZE;
+const CHUNK_OVERLAP = env.CHUNK_OVERLAP;
 
 const encoding = getEncoding("cl100k_base");
 

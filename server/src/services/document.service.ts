@@ -4,8 +4,9 @@ import { randomUUID } from "node:crypto";
 import { generateEmbedding } from "./embedding.service.js";
 import { splitTextIntoChunks } from "./chunk.service.js";
 import { qdrantClient } from "../config/qdrant.js";
+import { env } from "../config/env.js";
 
-const COLLECTION_NAME = "mini_rag_documents";
+const COLLECTION_NAME = env.QDRANT_COLLECTION_NAME;
 
 interface IngestDocumentInput {
   text: string;
