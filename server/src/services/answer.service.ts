@@ -66,7 +66,8 @@ export const generateAnswer = async (
 
   if (chunks.length === 0) {
     return {
-      answer: "I couldn't find relevant information in the provided documents.",
+      answer:
+        "I could not find the answer to your question in the provided documents.",
       tokenUsage: {
         promptTokens: 0,
         completionTokens: 0,

@@ -54,16 +54,19 @@ function App() {
           <>
             <ChatMessage query={result.query} answer={result.answer} />
 
-            <section className="sources-section">
-              <h2>Sources</h2>
+            {/* Source section  */}
+            {result.sources.length > 0 && (
+              <section className="sources-section">
+                <h2>Sources</h2>
 
-              {result.sources.map((source) => (
-                <SourceCard
-                  key={`${source.source}-${source.position}`}
-                  {...source}
-                />
-              ))}
-            </section>
+                {result.sources.map((source) => (
+                  <SourceCard
+                    key={`${source.source}-${source.position}`}
+                    {...source}
+                  />
+                ))}
+              </section>
+            )}
 
             {/* Usage Metrics */}
             <section className="usage-section">
